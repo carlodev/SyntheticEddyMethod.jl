@@ -1,7 +1,7 @@
 name = "SyntheticEddyMethod"
 uuid = "57cf2c78-4fcb-4d27-9f1f-369b8b08b789"
 authors = ["Carlo Brunelli"]
-version = "0.4.4"
+version = "0.5.0"
 
 [deps]
 FFTW = "7a1cc6ca-52ef-59f5-83cd-3a7055c09341"
