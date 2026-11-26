@@ -1,52 +1,46 @@
+"""
+    SyntheticEddyMethod
+
+Synthetic Eddy Method (SEM, Jarrin et al. 2006) and Divergence-Free Synthetic Eddy Method
+(DFSEM, Poletto et al. 2013) for the generation of turbulent inlet conditions.
+
+The typical workflow is:
+
+1. build a [`VirtualBox`](@ref) describing where the eddies live (optionally periodic);
+2. create the eddies with [`initialize_eddies`](@ref);
+3. evaluate the velocity at one or many points with [`compute_fluct`](@ref).
+"""
 module SyntheticEddyMethod
 
-using DataFrames
 using LinearAlgebra
-using Statistics
-using FFTW #For fast fourier transformation
+using Random
+using StaticArrays
+using FFTW
 using Interpolations
-using DataFrames
 using XLSX
+using Tables
 
-
-export tent_fun
-export step_fun
-export trunc_gauss_fun
-export DFSEM_fun
-export fσ
+export tent_fun, step_fun, trunc_gauss_fun, DFSEM_fun, fσ
 include("Shapefunctions.jl")
 
 export cholesky_decomposition
 include("Decomposition.jl")
 
-export Reynolds_stress_interpolator
-export Reynolds_stress_tensor
-export get_reynolds_stress_from_file
-export Reynolds_stress_point
-export Reynolds_stress_points
+export Reynolds_stress_interpolator, Reynolds_stress_tensor, get_reynolds_stress_from_file,
+       Reynolds_stress_point, Reynolds_stress_points
 include("ReynoldsStress.jl")
 
-export AbstractEddy
-export SemEddy
-export VirtualBox
-export convect_eddy
-export initialize_eddies
+export AbstractEddy, SemEddy, VirtualBox, periodic_directions,
+       initialize_eddies, convect_eddy, convect_eddies!
 include("Eddies.jl")
 
-export compute_fluct
-export compute_uSEM
-export compute_uDFSEM
-export compute_rk
-export compute_RL
-export compute_α
-export compute_kp
+export compute_fluct, compute_uSEM, compute_uDFSEM,
+       compute_rk, compute_RL, compute_α, compute_kp
 include("Fluctuations.jl")
 
-export create_vector_points
-export compute_Ek
-export fft_from_signal
+export create_vector_points, compute_Ek, fft_from_signal
 include("Utilities.jl")
 
 include("CustomPrint.jl")
-end
 
+end
