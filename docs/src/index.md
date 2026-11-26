@@ -12,9 +12,11 @@ The Divergence-Free Synthetic Eddy Method (DFSEM),originally developed by [Polet
 ## Package Features
 - Create fluctuations that respect the divergence-free condition (DFSEM)
 - Create velocity fluctuations for inlet boundary conditions
-- Create coherenteddies in 3D domain
-- Define custom Reynolds Stress Tensor
+- Create coherent eddies in 3D domain
+- Periodic boundary conditions in any direction (see [Periodic boundary conditions](@ref))
+- Define custom Reynolds Stress Tensor, with shear components, reproduced by both the SEM and the DFSEM
 - Import from file custom Reynolds Stress Tensor
+- Thread-parallel evaluation and reproducible (seeded) runs
 
 ## Acknowledgement
 - nomenclature: [Jarrin2006](@cite)

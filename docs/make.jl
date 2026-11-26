@@ -11,6 +11,7 @@ makedocs(bib;
         "Introduction" => "index.md",
         "Usage" => "usage.md",
         "Advanced Usage" => "advanced_usage.md",
+        "Periodic boundary conditions" => "periodic.md",
         "Exploring" => "exploring.md",
         "API information" => "api_info.md",
         "References" => "references.md",
